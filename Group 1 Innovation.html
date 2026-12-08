@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curious Minds: Educational Video Gallery</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1b1e2b;--muted:#5d6377;--accent:#e63946;--border:#e2e5ef;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--card:#1c1f2b;--text:#eef0f7;--muted:#a3a9bf;--border:#2b3040}}
+:root[data-theme="dark"]{--bg:#12141c;--card:#1c1f2b;--text:#eef0f7;--muted:#a3a9bf;--border:#2b3040}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+header{text-align:center;padding:48px 20px 24px}
+h1{margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.8rem)}
+header p{margin:0 auto;max-width:560px;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:8px 20px 24px}
+.filters button{border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 16px;border-radius:999px;font:inherit;font-size:.9rem;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:0 20px 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 10px 26px rgba(0,0,0,.18);outline:none}
+.thumb{position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:3.4rem}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{z-index:1;position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:rgba(230,57,70,.95);display:flex;align-items:center;justify-content:center}
+.play::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.card:hover .play{transform:scale(1.12)}
+.info{padding:14px 16px 18px}
+.tag{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);font-weight:700}
+.info h2{margin:4px 0;font-size:1.05rem;line-height:1.3}
+.info p:empty{display:none}
+.info p{margin:0;color:var(--muted);font-size:.88rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:16px 20px 40px;border-top:1px solid var(--border);max-width:1100px;margin:0 auto}
+footer p{margin:4px 0}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 Curious Minds</h1>
+<p>A hand-picked collection of educational videos. Click any thumbnail to watch on YouTube.</p>
+</header>
+<div class="filters" id="filters"></div>
+<main id="grid"></main>
+<footer><p>This website is made for educational purposes. Videos belong to their creators and open on YouTube in a new tab.</p><p>For inquiries, contact us! <br>Email: <a href="mailto:nimrodnarvaez@gmail.com">nimrodnarvaez@gmail.com</a></p></footer>
+
+<script>
+// Edit the text on the RIGHT to rename a category (the left side must match each video's cat value)
+const categoryNames={
+  All:"All",
+  "Physical Science":"Physical Science",
+  "Earth Science":"Earth Science",
+  "Biology":"Biology",
+  "Earth and Life Science":"Earth and Life Science"
+};
+const videos=[
+{"id": "3hVchnLHiF0", "title": "SHS Physical Science Q1 Ep1: Formation of Heavy Elements (Part I)", "by": "DepEp TV", "cat": "Physical Science", "icon": "⚗️", "grad": "#4361ee,#7209b7", "desc": ""},
+{"id": "CNiij3Vda_g", "title": "SHS Physical Science Q1 Ep2: Formation of Heavy Elements (Part 2)", "by": "DepEp TV", "cat": "Physical Science", "icon": "⚗️", "grad": "#4361ee,#7209b7", "desc": ""},
+{"id": "Hg1fRBx8Ro8", "title": "SHS Physical Science Q1 Ep3: Synthesis of Elements in the Laboratory", "by": "DepEp TV", "cat": "Physical Science", "icon": "⚗️", "grad": "#4361ee,#7209b7", "desc": ""},
+{"id": "ZmDn_olG0PM", "title": "SHS Physical Science Q1 Ep 4 Polarity of Molecules", "by": "DepEp TV", "cat": "Physical Science", "icon": "⚗️", "grad": "#4361ee,#7209b7", "desc": ""},
+{"id": "mDX7xa5imnQ", "title": "SHS Physical Science Q1 Ep 5 Intermolecular Forces", "by": "DepEp TV", "cat": "Physical Science", "icon": "⚗️", "grad": "#4361ee,#7209b7", "desc": ""},
+{"id": "rQaWbC6oVUw", "title": "SHS Physical Science Q1 Ep 6 Biological molecules", "by": "DepEp TV", "cat": "Physical Science", "icon": "⚗️", "grad": "#4361ee,#7209b7", "desc": ""},
+{"id": "B0OZmlaNM98", "title": "SHS Physical Science Q1 Ep 7 Chemical Reactions", "by": "DepEp TV", "cat": "Physical Science", "icon": "⚗️", "grad": "#4361ee,#7209b7", "desc": ""},
+{"id": "9DNCJtXNX_Y", "title": "SHS EARTH SCIENCE Q1 Ep1: Characteristics of the Earth that are Necessary to Support Life", "by": "DepEp TV", "cat": "Earth Science", "icon": "🌋", "grad": "#f77f00,#d62828", "desc": ""},
+{"id": "AsJPV-P0szk", "title": "SHS EARTH SCIENCE Q1 Ep2: Subsystems of the Earth", "by": "DepEp TV", "cat": "Earth Science", "icon": "🌋", "grad": "#f77f00,#d62828", "desc": ""},
+{"id": "9Za_rh5HkRk", "title": "SHS Earth and Life Science Q1 Ep6: Relative & Absolute Dating and Geologic Timeline", "by": "DepEp TV", "cat": "Earth Science", "icon": "🌋", "grad": "#f77f00,#d62828", "desc": ""},
+{"id": "xyUKaMuAz44", "title": "SHS GENERAL BIOLOGY Q1 Ep1: The Cell Cycle", "by": "DepEp TV", "cat": "Biology", "icon": "🧬", "grad": "#06d6a0,#118ab2", "desc": ""},
+{"id": "in3yPabB8vs", "title": "SHS Earth and Life Science Q1 Ep1: Planet Earth and the Subsystem", "by": "DepEp TV", "cat": "Earth and Life Science", "icon": "🌍", "grad": "#2a9d8f,#264653", "desc": ""},
+{"id": "Iz3_oyMJW9s", "title": "SHS Earth Life and Science Q1 Ep2: Mineral and Rocks", "by": "DepEp TV", "cat": "Earth and Life Science", "icon": "🌍", "grad": "#2a9d8f,#264653", "desc": ""}
+];
+const grid=document.getElementById("grid"),filters=document.getElementById("filters");
+const cats=Object.keys(categoryNames);
+function render(cat){
+  grid.innerHTML="";
+  videos.filter(v=>cat==="All"||v.cat===cat).forEach(v=>{
+    const a=document.createElement("a");
+    a.className="card";a.href="https://www.youtube.com/watch?v="+v.id;
+    a.target="_blank";a.rel="noopener noreferrer";
+    a.setAttribute("aria-label","Watch "+v.title+" on YouTube");
+    a.innerHTML='<div class="thumb" style="background:linear-gradient(135deg,'+v.grad+')"><span aria-hidden="true">'+v.icon+'</span><img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" onerror="this.remove()"><span class="play"></span></div>'+
+      '<div class="info"><div class="tag">'+categoryNames[v.cat]+' · '+v.by+'</div><h2></h2><p></p></div>';
+    a.querySelector("h2").textContent=v.title;
+    a.querySelector("p").textContent=v.desc;
+    grid.appendChild(a);
+  });
+}
+cats.forEach((c,i)=>{
+  const b=document.createElement("button");
+  b.textContent=categoryNames[c];b.setAttribute("aria-pressed",i===0);
+  b.onclick=()=>{[...filters.children].forEach(x=>x.setAttribute("aria-pressed",x===b));render(c)};
+  filters.appendChild(b);
+});
+render("All");
+</script>
+</body>
+</html>
